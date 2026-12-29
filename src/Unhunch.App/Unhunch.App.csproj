@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The app itself: tray icon, windows, and everything that talks to Windows. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Unhunch</AssemblyName>
+    <RootNamespace>Unhunch.App</RootNamespace>
+    <AssemblyTitle>Unhunch</AssemblyTitle>
+    <Description>Gentle break and posture reminders</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Unhunch.ico</ApplicationIcon>
+    <!-- These keep memory low; the app is idle almost all the time. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+  </PropertyGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="9" />
+    <ProjectReference Include="..\Unhunch.Core\Unhunch.Core.csproj" />
+    <Resource Include="Fonts\*.ttf" />
+    <Resource Include="Unhunch.ico" />
+    <!-- Icons and font licences stay as ordinary files next to the app, so icons can be swapped. -->
+    <Content Include="Icons\*.svg" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="Fonts\*.txt" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" Link="Licences\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

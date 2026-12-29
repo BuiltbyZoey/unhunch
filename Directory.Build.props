@@ -1,0 +1,14 @@
+<Project>
+  <!-- Settings shared by every project here. Change the version in this one place. -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Product>Unhunch</Product>
+    <Company>Unhunch contributors</Company>
+    <Copyright>MIT licence</Copyright>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>
